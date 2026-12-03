@@ -1,12 +1,12 @@
 from logging.config import fileConfig
 
-from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
 # WHY import models: Ensures all SQLModel table classes register with
 # `SQLModel.metadata` so `alembic revision --autogenerate` detects them.
 import my_store_api.models  # noqa: F401
+from alembic import context
 from my_store_api.config import get_settings
 
 # this is the Alembic Config object, which provides
@@ -68,9 +68,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()

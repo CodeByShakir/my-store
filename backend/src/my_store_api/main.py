@@ -20,7 +20,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 
 from .config import BACKEND_DIR, configure_logging, get_settings
-from .routers import health
+from .routers import categories, health, orders, products, suppliers
 
 settings = get_settings()
 configure_logging(debug=settings.debug)
@@ -42,6 +42,10 @@ app.add_middleware(
 )
 
 app.include_router(health.router)
+app.include_router(categories.router)
+app.include_router(suppliers.router)
+app.include_router(products.router)
+app.include_router(orders.router)
 
 # WHY StaticFiles mount: Serves product & category images from one backend
 # location so PostgreSQL stores clean relative paths (`/static/images/...`).

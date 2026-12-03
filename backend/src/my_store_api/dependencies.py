@@ -1,10 +1,48 @@
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
 from sqlmodel import Session
 
+from . import crud
 from .database import get_session
+from .models import Category, Order, Product
 
 # WHY Annotated alias: Lets every route declare `session: SessionDep` instead
 # of repeating `session: Session = Depends(get_session)` across every endpoint.
 SessionDep = Annotated[Session, Depends(get_session)]
+
+
+def get_category_or_404(category_id: int, session: SessionDep) -> Category:
+    category = crud.get_category(session, category_id)
+    if category is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Category not found"
+        )
+    return category
+
+
+CategoryDep = Annotated[Category, Depends(get_category_or_404)]
+
+
+def get_product_or_404(product_id: int, session: SessionDep) -> Product:
+    product = crud.get_product(session, product_id)
+    if product is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Product not found"
+        )
+    return product
+
+
+ProductDep = Annotated[Product, Depends(get_product_or_404)]
+
+
+def get_order_or_404(order_id: int, session: SessionDep) -> Order:
+    order = crud.get_order(session, order_id)
+    if order is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Order not found"
+        )
+    return order
+
+
+OrderDep = Annotated[Order, Depends(get_order_or_404)]

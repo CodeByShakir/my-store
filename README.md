@@ -32,12 +32,14 @@ my-store/
 docker compose up -d
 ```
 
-### 2. Configure & Run Backend
+### 2. Configure, Migrate & Seed Backend
 ```powershell
 cd backend
-# Copy .env.example to .env if needed and update DATABASE_URL
+# Copy .env.example to .env if needed (defaults to localhost:5434/my_store)
 uv sync
 uv run alembic upgrade head
+# Optional: load sample store data (11 categories, 60 products, 2,500 orders)
+Get-Content scripts/seed.sql -Raw | docker exec -i my-store-postgres psql -U postgres -d my_store
 uv run fastapi dev
 ```
 The API will be available at `http://127.0.0.1:8000` (interactive docs at `http://127.0.0.1:8000/docs`).

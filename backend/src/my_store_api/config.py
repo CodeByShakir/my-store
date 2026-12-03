@@ -11,7 +11,7 @@ BACKEND_DIR = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     database_url: str = (
-        "postgresql+psycopg://postgres:postgres@localhost:5432/my_store"
+        "postgresql+psycopg://postgres:postgres@localhost:5434/my_store"
     )
     debug: bool = True
     cors_origins: list[str] = [

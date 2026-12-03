@@ -6,7 +6,7 @@
 // ============================================================================
 
 const API_BASE_URL = "http://127.0.0.1:8000";
-const PLACEHOLDER_IMAGE = `${API_BASE_URL}/static/images/products/placeholder.webp`;
+const PLACEHOLDER_IMAGE = `${API_BASE_URL}/static/images/categories/placeholder.jpg`;
 
 // WHY escapeHtml: Prevents broken HTML or XSS injection whenever database
 // text is interpolated inside `.innerHTML` templates.
@@ -42,7 +42,12 @@ function formatRupees(amount) {
 function buildQueryString(params = {}) {
   const searchParams = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
-    if (value !== "" && value !== null && value !== undefined && value !== false) {
+    if (
+      value !== "" &&
+      value !== null &&
+      value !== undefined &&
+      value !== false
+    ) {
       searchParams.set(key, String(value));
     }
   }
