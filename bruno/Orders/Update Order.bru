@@ -1,0 +1,23 @@
+meta {
+  name: Update Order
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://127.0.0.1:8000/orders/{{orderId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "status": "delivered"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq delivered
+  res.body.delivered_at: isDefined
+}

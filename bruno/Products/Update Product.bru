@@ -1,0 +1,23 @@
+meta {
+  name: Update Product
+  type: http
+  seq: 5
+}
+
+patch {
+  url: http://127.0.0.1:8000/products/{{productId}}
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "unit_price": "1350.00",
+    "stock_quantity": 40
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.stock_quantity: eq 40
+}

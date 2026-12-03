@@ -1,0 +1,22 @@
+meta {
+  name: Filter Products
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://127.0.0.1:8000/products?category_id=1&search=rice&in_stock=true
+  body: none
+  auth: none
+}
+
+params:query {
+  category_id: 1
+  search: rice
+  in_stock: true
+}
+
+assert {
+  res.status: eq 200
+  res.body.length: gte 1
+}

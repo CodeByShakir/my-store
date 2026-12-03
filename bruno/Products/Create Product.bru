@@ -1,0 +1,42 @@
+meta {
+  name: Create Product
+  type: http
+  seq: 4
+}
+
+post {
+  url: http://127.0.0.1:8000/products
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "sku": "{{testSku}}",
+    "name": "Bruno Test Basmati Rice 2 kg",
+    "category_id": 1,
+    "supplier_id": 1,
+    "unit_price": "1250.00",
+    "stock_quantity": 25,
+    "is_discontinued": false,
+    "attributes": {
+      "brand": "Sunehri",
+      "size": "2 kg"
+    }
+  }
+}
+
+script:pre-request {
+  bru.setVar("testSku", "BRU-" + Date.now());
+}
+
+script:post-response {
+  if (res.status === 201 && res.body && res.body.product_id) {
+    bru.setVar("productId", res.body.product_id);
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.name: eq Bruno Test Basmati Rice 2 kg
+}
