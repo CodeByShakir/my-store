@@ -24,3 +24,5 @@ Welcome to **my-store** (FDE Capstone store project). Follow these core rules on
   - `.agent/skills/git-commit-helper/SKILL.md`
 - **Hooks**:
   - `.agent/hooks.json` and `.agent/hooks/` (`session-context.ps1`, `safety-guard.ps1`)
+- **Subagents**:
+  - `.agent/agents/` (`backend-engineer.md`, `frontend-engineer.md`, `qa-verifier.md`, `db-architect.md`, `code-reviewer.md`)
